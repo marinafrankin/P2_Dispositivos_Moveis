@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppProvaMarina.Views.MainPage"
+             Title="Consultas de clima"
+             BackgroundColor="{AppThemeBinding Light={StaticResource PageLight}, Dark={StaticResource PageDark}}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Buscar" Clicked="ToolbarItem_Clicked_Busca" />
+        <ToolbarItem Text="Atualizar" Clicked="ToolbarItem_Clicked_Atualizar" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          Padding="20,16"
+          RowSpacing="16">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Entry Grid.Column="0"
+                   x:Name="txt_cidade"
+                   Placeholder="Qual cidade ?"
+                   ReturnType="Search" />
+            <Button Grid.Column="1"
+                    x:Name="btn_previsao"
+                    Text="Ver clima"
+                    Clicked="Button_Clicked_Previsao" />
+        </Grid>
+
+        <Border Grid.Row="1"
+                x:Name="card_previsao"
+                IsVisible="False"
+                Padding="18"
+                Stroke="Transparent"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16"
+                BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}">
+            <Grid ColumnDefinitions="4,56,*" ColumnSpacing="14">
+                <BoxView Grid.Column="0"
+                         x:Name="barra_clima"
+                         WidthRequest="4"
+                         CornerRadius="2"
+                         VerticalOptions="Fill"
+                         Color="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}" />
+                <Image Grid.Column="1"
+                       x:Name="img_icone"
+                       WidthRequest="56"
+                       HeightRequest="56"
+                       VerticalOptions="Center" />
+                <VerticalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center">
+                    <Label x:Name="lbl_titulo" Style="{StaticResource TitleLabel}" />
+                    <Label x:Name="lbl_previsao" Style="{StaticResource MutedLabel}" />
+                    <Label x:Name="lbl_temperatura" Style="{StaticResource TemperatureLabel}" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <ListView Grid.Row="2"
+                  x:Name="lst_tempos"
+                  IsPullToRefreshEnabled="True"
+                  Refreshing="lst_tempos_Refreshing"
+                  ItemSelected="lst_tempos_ItemSelected">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <ViewCell.ContextActions>
+                            <MenuItem Text="Remover"
+                                      IsDestructive="True"
+                                      Clicked="MenuItem_Clicked"
+                                      CommandParameter="{Binding .}" />
+                        </ViewCell.ContextActions>
+
+                        <Grid ColumnDefinitions="36,*,Auto"
+                              Padding="6,14"
+                              ColumnSpacing="12">
+                            <Image Grid.Column="0"
+                                   Source="{Binding IconeUrl}"
+                                   WidthRequest="36"
+                                   HeightRequest="36"
+                                   VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                <Label Text="{Binding Cidade}" FontSize="15" />
+                                <Label Text="{Binding DataConsulta, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                       Style="{StaticResource MutedLabel}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="End" VerticalOptions="Center">
+                                <Label Text="{Binding temp, StringFormat='{0:0.0} °C'}"
+                                       FontSize="16"
+                                       HorizontalTextAlignment="End" />
+                                <Label Text="{Binding description}"
+                                       Style="{StaticResource MutedLabel}"
+                                       HorizontalTextAlignment="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <ActivityIndicator Grid.Row="3"
+                           x:Name="ai_carregando"
+                           IsRunning="False"
+                           HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

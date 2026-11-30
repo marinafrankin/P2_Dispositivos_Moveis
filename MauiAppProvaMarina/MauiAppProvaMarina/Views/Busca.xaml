@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppProvaMarina.Views.Busca"
+             Title="Buscar histórico"
+             BackgroundColor="{AppThemeBinding Light={StaticResource PageLight}, Dark={StaticResource PageDark}}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
+          Padding="20,16"
+          RowSpacing="16">
+
+        <Entry Grid.Row="0"
+               x:Name="txt_cidade"
+               Placeholder="Cidade (opcional)"
+               ReturnType="Search" />
+
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+            <Label Text="Início" Style="{StaticResource MutedLabel}" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <DatePicker Grid.Column="0" x:Name="dt_inicio" />
+                <TimePicker Grid.Column="1" x:Name="hr_inicio" WidthRequest="110" />
+            </Grid>
+
+            <Label Text="Fim" Style="{StaticResource MutedLabel}" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <DatePicker Grid.Column="0" x:Name="dt_fim" />
+                <TimePicker Grid.Column="1" x:Name="hr_fim" WidthRequest="110" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <Button Grid.Row="2"
+                x:Name="btn_buscar"
+                Text="Buscar"
+                WidthRequest="140"
+                HorizontalOptions="Start"
+                Clicked="Button_Clicked_Buscar" />
+
+        <ListView Grid.Row="3" x:Name="lst_resultados">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid ColumnDefinitions="36,*,Auto"
+                              Padding="6,14"
+                              ColumnSpacing="12">
+                            <Image Grid.Column="0"
+                                   Source="{Binding IconeUrl}"
+                                   WidthRequest="36"
+                                   HeightRequest="36"
+                                   VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                <Label Text="{Binding Cidade}" FontSize="15" />
+                                <Label Text="{Binding DataConsulta, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                       Style="{StaticResource MutedLabel}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="End" VerticalOptions="Center">
+                                <Label Text="{Binding temp, StringFormat='{0:0.0} °C'}"
+                                       FontSize="16"
+                                       HorizontalTextAlignment="End" />
+                                <Label Text="{Binding description}"
+                                       Style="{StaticResource MutedLabel}"
+                                       HorizontalTextAlignment="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</ContentPage>

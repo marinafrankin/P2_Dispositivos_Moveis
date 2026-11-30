@@ -1,0 +1,35 @@
+Tenho uma atividade descrita no PDF anexado [Avaliação P2 - Prog. Disp. Móveis II - 2026-2], 
+um projeto .NET MAUI na pasta [Prova] e uma pasta com arquivos/exemplos das aulas 
+[Dentro da pasta "Estudo - Dispositivos Moveis" e dentro dele a pasta "Projetos do Leonardo", 
+os projetos .NET MAUI "MauiAppMinhasCompras" e o projeto "MauiAppTempoAgora"].
+
+Quero que você resolva a atividade seguindo estas diretrizes:
+
+1. Entendimento e contexto:
+- Leia o PDF anexado com atenção e liste os requisitos da atividade.
+- Explore o projeto atual e a pasta de arquivos de aula antes de codar, 
+reaproveitando o que for útil e tomando os exemplos das aulas como referência de estrutura, 
+nomenclatura e padrão da disciplina.
+- Você pode escrever códigos novos ou adaptações inspiradas nos exemplos das aulas 
+quando a atividade exigir, mas evite introduzir pacotes externos, 
+arquiteturas complexas ou códigos artificiais que fujam do contexto do 
+repositório e do material de aula.
+
+2. Arquitetura MVVM + C# idiomático (Clean Code):
+- Estruture a solução seguindo o padrão MVVM no .NET MAUI 
+(separação clara entre View, ViewModel, Model e serviços), 
+mantendo a View enxuta e sem lógica de negócio no code-behind.
+- Dentro de ViewModels, Models e serviços, 
+use conceitos e recursos da linguagem C# moderna 
+(tipagem forte, records, LINQ, pattern matching, async/await, guard clauses, 
+composição e bom encapsulamento) de forma clara e alinhada ao estilo das aulas.
+- Mantenha o código limpo, modular e legível, sem comentários óbvios ou código morto.
+
+3. Validação e execução:
+- Valide cada parte implementada contra os requisitos do PDF, 
+o padrão das aulas e o fluxo MVVM.
+- Compile o projeto e rode os testes/verificações disponíveis 
+para garantir que não há erros de compilação.
+- Se o ambiente permitir rodar/inspecionar o app, 
+execute-o e avalie se o funcionamento e o layout estão bem resolvidos, 
+ajustando o que for necessário.

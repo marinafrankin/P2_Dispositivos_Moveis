@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Paleta neutra e acento verde suave (sage). -->
+    <Color x:Key="PageLight">#FAF9F7</Color>
+    <Color x:Key="PageDark">#111211</Color>
+
+    <Color x:Key="SurfaceLight">#FFFFFF</Color>
+    <Color x:Key="SurfaceDark">#1C1E1C</Color>
+
+    <Color x:Key="TextLight">#1F2420</Color>
+    <Color x:Key="TextDark">#F2F4F2</Color>
+
+    <Color x:Key="MutedLight">#8B918B</Color>
+    <Color x:Key="MutedDark">#9AA09A</Color>
+
+    <Color x:Key="DividerLight">#ECEEEC</Color>
+    <Color x:Key="DividerDark">#2A2D2A</Color>
+
+    <Color x:Key="AccentLight">#6F8F7B</Color>
+    <Color x:Key="AccentDark">#9DBBA6</Color>
+
+</ResourceDictionary>

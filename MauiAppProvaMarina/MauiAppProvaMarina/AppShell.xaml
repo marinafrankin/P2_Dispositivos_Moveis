@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiAppProvaMarina.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiAppProvaMarina"
+    xmlns:Views="clr-namespace:MauiAppProvaMarina.Views"
+    Title="Consultas de clima"
+    BackgroundColor="{AppThemeBinding Light={StaticResource PageLight}, Dark={StaticResource PageDark}}"
+    Shell.ForegroundColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"
+    Shell.TitleColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"
+    Shell.DisabledColor="{AppThemeBinding Light={StaticResource MutedLight}, Dark={StaticResource MutedDark}}"
+    Shell.UnselectedColor="{AppThemeBinding Light={StaticResource MutedLight}, Dark={StaticResource MutedDark}}"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate Views:MainPage}"
+        Route="MainPage" />
+
+</Shell>
